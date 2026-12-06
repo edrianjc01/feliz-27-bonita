@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Feliz 27 bonita // Sistema Un tonto XD V6</title>
+<meta name="theme-color" content="#090814"/>
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#04040b; --text:#fff7f2; --muted:#d8c9d2; --gold:#ffe39b; --rose:#ff94c2; --pink:#ff5aa5;
+  --mint:#82ffe7; --cyan:#90d8ff; --red:#ff405e; --violet:#9c7cff; --line:rgba(255,255,255,.18);
+  --panel:rgba(8,7,15,.62); --shadow:0 0 38px rgba(255,101,177,.24),0 0 90px rgba(105,221,255,.13);
+}
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;background:#030309;color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+button,input{font:inherit} button{touch-action:manipulation}
+#spaceCanvas{position:fixed;inset:0;z-index:0;background:#02030a}
+#nebula{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.95;transition:background 800ms ease, filter 800ms ease}
+#nebula:after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.40'/%3E%3C/svg%3E");opacity:.12;mix-blend-mode:screen}
+#nebula{background-size:cover;background-position:center;animation:bgDrift 18s ease-in-out infinite alternate}
+@keyframes bgDrift{from{transform:scale(1.02) rotate(0deg);filter:saturate(1.04)}to{transform:scale(1.075) rotate(.45deg);filter:saturate(1.18) brightness(1.03)}}
+
+#nebula.n0{background:linear-gradient(135deg,rgba(0,0,0,.46),rgba(19,6,28,.74)),url('assets/horsehead_nebula.png') center/cover fixed}
+#nebula.n1{background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(6,3,18,.78)),url('assets/black_hole.png') center/cover fixed}
+#nebula.n2{background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(2,4,14,.78)),url('assets/lyra_harp.png') center/cover fixed}
+#nebula.n3{background:linear-gradient(135deg,rgba(0,0,0,.48),rgba(4,8,24,.78)),url('assets/comet_city.png') center/cover fixed}
+#nebula.n4{background:linear-gradient(135deg,rgba(4,10,28,.70),rgba(3,6,14,.82)),url('assets/blue_jellyfish.png') center/cover fixed}
+#nebula.n5{background:linear-gradient(90deg,rgba(0,0,0,.36),rgba(0,0,0,.64)),url('assets/pink_jellyfish.png') center/cover fixed}
+#nebula.n6{background:linear-gradient(180deg,rgba(0,0,0,.40),rgba(2,8,20,.82)),url('assets/underwater_blue.png') center/cover fixed}
+#nebula.n7{background:linear-gradient(180deg,rgba(0,0,0,.40),rgba(14,5,10,.78)),url('assets/blood_moons.png') center/cover fixed}
+#nebula.n8{background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.84)),url('assets/moon_phases_bw.png') center/cover fixed}
+#nebula.n9{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(7,2,16,.70)),url('assets/eternal_sunshine_deluxe.png') center/cover fixed}
+#nebula.n10{background:linear-gradient(90deg,rgba(0,0,0,.56),rgba(0,0,0,.18)),url('assets/horsehead_nebula.png') center/cover fixed}
+#nebula.n11{background:linear-gradient(135deg,rgba(0,0,0,.52),rgba(8,10,26,.74)),url('assets/lyra_harp.png') center/cover fixed}
+#nebula.n12{background:linear-gradient(135deg,rgba(0,0,0,.40),rgba(12,6,22,.70)),url('assets/black_hole.png') center/cover fixed}
+#nebula.n13{background:linear-gradient(180deg,rgba(0,0,0,.48),rgba(0,0,0,.76)),url('assets/blue_jellyfish.png') center/cover fixed}
+#nebula.n14{background:linear-gradient(135deg,rgba(5,8,20,.60),rgba(18,6,24,.82)),url('assets/comet_city.png') center/cover fixed}
+#nebula.n15{background:linear-gradient(180deg,rgba(4,5,16,.72),rgba(16,3,14,.88)),url('assets/pink_jellyfish.png') center/cover fixed}
+.scan{position:fixed;inset:0;z-index:2;pointer-events:none;background:linear-gradient(transparent 96%,rgba(255,255,255,.055) 97%);background-size:100% 7px;opacity:.18}
+.wrap{position:relative;z-index:5;max-width:1260px;margin:auto;min-height:100vh;padding:18px clamp(13px,3vw,32px) 104px}
+.topbar{position:sticky;top:10px;z-index:20;display:flex;gap:14px;justify-content:space-between;align-items:center;background:rgba(5,5,12,.55);border:1px solid rgba(255,255,255,.16);border-radius:24px;backdrop-filter:blur(16px);padding:12px 16px;box-shadow:var(--shadow)}
+.brand{font-family:Cinzel,serif;font-weight:900;letter-spacing:.14em;font-size:clamp(16px,3vw,25px)} .brand span{color:var(--gold)} .hud{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;justify-content:flex-end} .hud b{color:var(--mint)}
+.progress{height:10px;border:1px solid rgba(255,255,255,.12);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.07);margin:14px 0 18px} .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold),var(--mint));box-shadow:0 0 20px var(--pink);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.scene{display:none;min-height:calc(100vh - 170px);align-items:center} .scene.active{display:flex}
+.glass{width:100%;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:34px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.045));box-shadow:var(--shadow);backdrop-filter:blur(18px);padding:clamp(18px,4vw,40px)}
+.glass:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(120deg,transparent 0 36%,rgba(255,255,255,.12) 47%,transparent 59%);transform:translateX(-120%);animation:shine 7s ease-in-out infinite} @keyframes shine{0%,60%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.kicker{color:var(--gold);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;margin:0 0 12px} h1,h2,h3{margin:0 0 12px;line-height:1.04} h1{font-family:Cinzel,serif;font-size:clamp(38px,8vw,96px);letter-spacing:.035em;text-transform:uppercase;text-shadow:0 0 30px rgba(255,112,179,.35)} h2{font-family:Cinzel,serif;font-size:clamp(32px,6vw,68px);letter-spacing:.035em} h3{font-size:clamp(20px,3vw,28px)} p{color:var(--muted);font-size:clamp(15px,2vw,18px);line-height:1.55}
+.row{display:grid;grid-template-columns:1.06fr .94fr;gap:22px;align-items:center} .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:900px){.row,.grid,.grid.two{grid-template-columns:1fr}.topbar{position:relative;top:auto;flex-direction:column;align-items:flex-start}.hud{justify-content:flex-start}.wrap{padding-bottom:130px}.scene{min-height:auto}h1{font-size:42px}}
+.btn{position:relative;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:linear-gradient(135deg,rgba(255,90,165,.30),rgba(130,255,231,.13));color:white;font-weight:900;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:13px 18px;box-shadow:0 0 25px rgba(255,90,165,.20);transition:.2s;overflow:hidden} .btn:hover{transform:translateY(-3px);box-shadow:0 0 42px rgba(255,90,165,.38)} .btn:disabled{opacity:.43;cursor:not-allowed;transform:none} .btn.ghost{background:rgba(255,255,255,.06)} .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.input{width:min(420px,100%);border-radius:18px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:white;font-size:20px;text-align:center;letter-spacing:.16em;padding:16px;outline:none}
+.dialog{position:relative;border-left:3px solid var(--gold);background:rgba(0,0,0,.36);border-radius:15px;padding:14px 16px;margin-top:14px;color:#fff;box-shadow:0 0 22px rgba(0,0,0,.16)} .ok{color:var(--mint);font-weight:900} .bad{color:#ff6b83;font-weight:900} .tiny{font-size:12px;color:rgba(255,255,255,.66)}
+.poster{width:100%;border-radius:26px;border:1px solid rgba(255,255,255,.18);box-shadow:var(--shadow);object-fit:cover;max-height:580px} .float{animation:float 5s ease-in-out infinite} @keyframes float{50%{transform:translateY(-10px)}}
+.mini{border:1px solid rgba(255,255,255,.16);border-radius:26px;background:rgba(0,0,0,.28);padding:18px;box-shadow:0 0 24px rgba(255,255,255,.05);transition:.22s} .mini:hover{transform:translateY(-4px);box-shadow:0 0 30px rgba(130,255,231,.15)} .pill{display:inline-block;padding:7px 10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.07);margin:4px 4px 0 0}
+.track-card,.char-card,.catCard{cursor:pointer} .track-card.selected,.char-card.selected{outline:2px solid var(--gold)}
+.char-card{position:relative;min-height:480px;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#050510;padding:0} .char-card .imgWrap{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden} .char-card .imgWrap:before{content:"";position:absolute;inset:-20px;background:var(--img) center/cover;filter:blur(24px) saturate(1.15);opacity:.55} .char-card img{position:relative;width:100%;height:100%;object-fit:contain;z-index:1;filter:drop-shadow(0 0 18px rgba(255,255,255,.10))} .char-card .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.92) 42%)}
+.profileGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} .profileCard{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center;min-width:0;overflow:hidden} .avatarShell{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 0 30px rgba(255,148,194,.18)} .avatarShell:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.18),transparent);transform:translateX(-120%);animation:shine 5.5s ease-in-out infinite} .avatar{display:block;width:100%;height:240px;object-fit:cover} .avatar.contain{object-fit:cover} .stat{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;border-bottom:1px solid rgba(255,255,255,.11);padding:8px 0;color:var(--muted);min-width:0} .stat b{color:#fff;text-align:right;overflow-wrap:anywhere} .barstat{height:11px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0} .barstat i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--pink),var(--gold))}
+@media(max-width:980px){.profileGrid{grid-template-columns:1fr}.profileCard{grid-template-columns:145px 1fr}.avatar{height:205px}} @media(max-width:600px){.profileCard{grid-template-columns:1fr}.avatar{height:320px}.stat b{text-align:left}.stat{grid-template-columns:1fr}}
+.catGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px} .catCard{border:1px solid rgba(255,255,255,.18);border-radius:24px;background:rgba(0,0,0,.28);padding:10px;transition:.2s;min-height:215px;position:relative;color:white;text-align:left} .catCard img{width:100%;height:155px;object-fit:cover;border-radius:18px;border:1px solid rgba(255,255,255,.12);display:block} .catCard .check{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:none;place-items:center;background:rgba(255,255,255,.14);color:transparent;font-weight:900;border:1px solid rgba(255,255,255,.22)} .catCard.found .check{display:grid;background:var(--mint);color:#03110e} .catCard.found img{outline:3px solid var(--gold);box-shadow:0 0 28px rgba(255,224,152,.32)} .catCard:hover{transform:translateY(-4px) rotate(-1deg)} @media(max-width:860px){.catGrid{grid-template-columns:repeat(2,1fr)}} @media(max-width:430px){.catGrid{grid-template-columns:1fr}}
+.starMap{position:relative;min-height:620px;border-radius:28px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.28);overflow:hidden} .starMap svg{position:absolute;inset:0;width:100%;height:100%;opacity:.58} .starBtn{position:absolute;width:24px;height:24px;border:0;border-radius:50%;background:white;box-shadow:0 0 18px white,0 0 44px var(--gold);cursor:pointer;transition:.22s} .starBtn:hover{transform:scale(1.55)} .starBtn.done{background:var(--gold);box-shadow:0 0 22px var(--gold),0 0 65px var(--gold)} .count27{font-family:Cinzel,serif;font-weight:900;font-size:clamp(45px,6vw,78px);color:var(--gold)} .fragPanel{min-height:175px}
+.skybox{position:relative;min-height:490px;border-radius:28px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.32);overflow:hidden} .skyStar{position:absolute;width:25px;height:25px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:white;box-shadow:0 0 26px white;cursor:pointer} .skyStar.wrong{background:var(--pink);box-shadow:0 0 26px var(--pink)} .lensStar{width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 0 20px white;position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);animation:pulse 2.2s ease-in-out infinite} .lensStar.active{animation:microlens 3s ease-in-out forwards} @keyframes pulse{50%{box-shadow:0 0 40px white,0 0 80px var(--gold)}} @keyframes microlens{50%{transform:translate(-50%,-50%) scale(8);filter:brightness(3);box-shadow:0 0 120px var(--gold),0 0 220px white}100%{transform:translate(-50%,-50%) scale(1.3)}}
+.ticketShell{perspective:1300px;width:100%} .ticket{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);min-height:420px;width:100%} .ticket.flipped{transform:rotateY(180deg)} .ticketFace{position:absolute;inset:0;backface-visibility:hidden;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.22);background:linear-gradient(120deg,rgba(3,3,5,.95),rgba(18,24,23,.92),rgba(3,3,5,.95));box-shadow:0 0 50px rgba(255,255,255,.13),0 0 85px rgba(255,90,165,.18);display:grid;grid-template-columns:82px 1fr;align-items:stretch} .ticketFace.back{transform:rotateY(180deg);display:grid;grid-template-columns:1fr;place-items:center;background:linear-gradient(135deg,rgba(0,0,0,.74),rgba(31,10,22,.82)),url('assets/moon_guardian.jpg') center/contain no-repeat;background-size:contain} .ticketBackText{width:min(760px,92%);text-align:center;padding:28px;border-radius:24px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.18);box-shadow:0 0 45px rgba(255,90,165,.18)} .ticketBackText h2{font-size:clamp(26px,4.2vw,54px);line-height:1.05;margin:0 0 10px} .barcode{background:repeating-linear-gradient(90deg,#fff 0 3px,#000 3px 6px,#fff 6px 8px,#000 8px 14px);opacity:.92;border-right:2px dashed rgba(255,255,255,.25)} .ticketMain{padding:28px;display:flex;flex-direction:column;justify-content:center} .ticketMain h2{font-size:clamp(28px,4.2vw,54px);margin:0;line-height:1.02;letter-spacing:.03em} .tour{font-family:Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;font-size:clamp(11px,1.4vw,18px)} .ticketGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0} .ticketCell{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px;background:rgba(255,255,255,.06)} .ticketCell small{display:block;color:var(--muted);font-weight:800} .ticketCell b{font-size:clamp(13px,1.7vw,17px)} .ticketMsg{font-size:clamp(16px,2.4vw,26px);font-weight:900;color:var(--gold);margin-top:6px} .stamp{display:inline-block;margin-top:18px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 15px;color:var(--mint);font-weight:900;transform:rotate(-2deg);font-size:clamp(11px,1.3vw,15px)} @media(max-width:790px){.ticketFace{grid-template-columns:1fr}.barcode{height:50px;border-right:0;border-bottom:2px dashed rgba(255,255,255,.25)}.ticketGrid{grid-template-columns:1fr 1fr}.ticket{min-height:600px}} @media(max-width:520px){.ticketGrid{grid-template-columns:1fr}.ticket{min-height:680px}}
+.spotify{width:100%;height:380px;border:0;border-radius:22px;box-shadow:0 0 32px rgba(0,0,0,.35)} .quizOpt{display:block;width:100%;text-align:left;border-radius:18px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:white;cursor:pointer;font-weight:800;padding:16px;margin:10px 0;transition:.2s} .quizOpt:hover{background:rgba(255,255,255,.12);transform:translateX(5px)} .quizOpt.correct{outline:2px solid var(--mint)} .quizOpt.wrong{outline:2px solid var(--red)}
+.typewriter{white-space:pre-wrap;min-height:360px;font-size:clamp(16px,2vw,20px);line-height:1.62} .memory{min-height:170px} .memory b{font-size:20px} details.virus{margin-top:12px} details.virus summary{cursor:pointer;color:var(--mint);font-weight:900} 
+.footer{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-between;gap:12px;padding:14px clamp(13px,3vw,32px);background:linear-gradient(transparent,rgba(3,3,9,.88));pointer-events:none} .footer .btn{pointer-events:auto} .musicFloat{position:fixed;right:18px;bottom:88px;z-index:30} @media(max-width:650px){.footer{flex-wrap:wrap}.musicFloat{bottom:150px}}
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);padding:18px} .modal.show{display:grid} .modalCard{width:min(860px,96vw);max-height:92vh;overflow:auto;border:1px solid rgba(255,255,255,.18);border-radius:30px;background:linear-gradient(180deg,rgba(20,18,30,.96),rgba(7,7,13,.98));box-shadow:0 0 65px rgba(255,90,165,.22);padding:20px} .legendImg{height:min(70vh,620px);border-radius:24px;background:var(--legendBg) center/cover;position:relative;display:grid;place-items:center;overflow:hidden} .legendImg:before{content:"";position:absolute;inset:-20px;background:var(--legendBg) center/cover;filter:blur(28px) saturate(1.2);opacity:.48} .legendImg img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 30px rgba(255,255,255,.18))}
+#novaLayer{position:fixed;inset:0;z-index:70;pointer-events:none}
+#warpLayer{position:fixed;inset:0;z-index:68;pointer-events:none;overflow:hidden}
+.warp{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:.0;mix-blend-mode:screen}
+.warp.portal{background:radial-gradient(circle,#fff 0 8%,rgba(255,227,155,.85) 10% 16%,rgba(255,90,165,.55) 20% 34%,transparent 56%);animation:warpPortal .85s ease-out forwards}
+.warp.glitch{inset:0;width:100%;height:100%;left:0;top:0;border-radius:0;transform:none;background:repeating-linear-gradient(90deg,rgba(255,90,165,.22) 0 8px,transparent 8px 16px),repeating-linear-gradient(0deg,rgba(130,255,231,.16) 0 7px,transparent 7px 18px);animation:warpGlitch .55s steps(4) forwards}
+.warp.moon{background:radial-gradient(circle,#fff 0 11%,rgba(144,216,255,.55) 12% 28%,transparent 60%);animation:warpMoon .95s ease-in-out forwards}
+.warp.fire{background:radial-gradient(circle,#fff 0 6%,rgba(255,227,155,.80) 8% 19%,rgba(255,64,94,.62) 20% 40%,transparent 66%);animation:warpPortal .8s ease-out forwards}
+.warp.hole{background:radial-gradient(circle,rgba(0,0,0,1) 0 18%,rgba(82,41,143,.75) 22% 34%,rgba(130,255,231,.35) 38% 44%,transparent 58%);animation:warpHole .95s ease-out forwards}
+.warp.comet{inset:0;width:100%;height:100%;left:0;top:0;border-radius:0;transform:none;background:linear-gradient(115deg,transparent 0 43%,rgba(255,255,255,.88) 44% 45%,rgba(255,225,154,.66) 46% 47%,transparent 48% 100%);animation:warpComet .7s ease-out forwards}
+.warp.prism{background:conic-gradient(from 180deg,rgba(255,90,165,.42),rgba(130,255,231,.38),rgba(156,124,255,.44),rgba(255,90,165,.42));animation:warpPrism .82s ease-out forwards}
+@keyframes warpPortal{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(32) rotate(230deg)}}
+@keyframes warpGlitch{0%{opacity:0;clip-path:inset(0 0 100% 0)}25%{opacity:.9;clip-path:inset(20% 0 45% 0)}55%{clip-path:inset(55% 0 18% 0)}100%{opacity:0;clip-path:inset(0 0 0 0)}}
+@keyframes warpMoon{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}45%{opacity:.85;filter:blur(1px)}100%{opacity:0;transform:translate(-50%,-50%) scale(26)}}
+@keyframes warpHole{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}40%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(24)}}
+@keyframes warpComet{0%{opacity:0;transform:translateX(-12%)}25%{opacity:1}100%{opacity:0;transform:translateX(12%)}}
+@keyframes warpPrism{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(24) rotate(160deg)}}
+ .nova{position:absolute;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 0 16px white,0 0 50px var(--gold),0 0 100px var(--pink);animation:nova .9s ease-out forwards} .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px currentColor;animation:spark .95s ease-out forwards} @keyframes nova{to{transform:scale(17);opacity:0}} @keyframes spark{to{transform:translate(var(--tx),var(--ty)) scale(.2);opacity:0}}
+@keyframes flipIn{from{opacity:0;transform:rotateY(88deg) scale(.86);filter:blur(12px)}to{opacity:1;transform:rotateY(0) scale(1);filter:blur(0)}} @keyframes zoomIn{from{opacity:0;transform:scale(.78);filter:blur(14px)}to{opacity:1;transform:scale(1);filter:blur(0)}} @keyframes slideNebula{from{opacity:0;transform:translateX(70px) rotate(.7deg);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}} @keyframes rise{from{opacity:0;transform:translateY(55px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}} @keyframes glitchIn{0%{opacity:0;transform:translateX(-12px);filter:hue-rotate(80deg) blur(8px)}30%{opacity:.8;transform:translateX(11px)}60%{transform:translateX(-5px)}100%{opacity:1;transform:none;filter:none}}
+.scene.active .glass{animation:rise .62s ease both} .scene.active.fx-flip .glass{animation:flipIn .72s ease both} .scene.active.fx-zoom .glass{animation:zoomIn .68s ease both} .scene.active.fx-slide .glass{animation:slideNebula .68s ease both} .scene.active.fx-glitch .glass{animation:glitchIn .55s ease both} .scene.active.fx-hole .glass{animation:blackHoleIn .82s cubic-bezier(.18,.9,.18,1) both} .scene.active.fx-comet .glass{animation:cometIn .72s ease both} .scene.active.fx-prism .glass{animation:prismIn .78s ease both}
+@keyframes blackHoleIn{0%{opacity:0;transform:scale(.2) rotate(-26deg);filter:blur(18px)}55%{opacity:1;transform:scale(1.03) rotate(5deg)}100%{opacity:1;transform:none;filter:none}} @keyframes cometIn{0%{opacity:0;transform:translate(90px,-40px) scale(.82)}100%{opacity:1;transform:none}} @keyframes prismIn{0%{opacity:0;transform:perspective(1000px) rotateY(18deg) scale(.92);filter:saturate(1.9)}100%{opacity:1;transform:none;filter:none}}
+
+/* Ajustes finales solicitados */
+#s0 h1{font-size:clamp(30px,5.4vw,72px);line-height:1.08;max-width:980px}
+.moonPair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.moonPair .poster{height:min(56vh,520px);object-fit:contain;background:#000;padding:10px}
+@media(max-width:760px){.moonPair{grid-template-columns:1fr}.moonPair .poster{height:auto}}
+.ticketFace.back{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(10,10,14,.36),rgba(0,0,0,.82)),url('assets/ticket_eternal_ref.png') center/cover no-repeat !important;}
+.ticketBackText{background:linear-gradient(135deg,rgba(0,0,0,.70),rgba(20,11,18,.62)) !important;border:1px solid rgba(255,255,255,.28) !important;box-shadow:0 0 50px rgba(255,255,255,.12),0 0 75px rgba(255,90,165,.20) !important;backdrop-filter:blur(8px)}
+.ticketBackText h2{font-family:Cinzel,serif;letter-spacing:.08em;text-transform:uppercase}
+.ticketBackGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.ticketBackGrid div{border:1px solid rgba(255,255,255,.20);border-radius:14px;padding:10px;background:rgba(0,0,0,.36)}
+.ticketBackGrid small{display:block;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.ticketBackGrid b{color:#fff;font-size:clamp(13px,1.8vw,18px)}
+.ticketBackStamp{display:inline-block;margin-top:12px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:var(--gold);font-weight:900;text-transform:uppercase;letter-spacing:.06em;background:rgba(0,0,0,.32)}
+@media(max-width:700px){.ticketBackGrid{grid-template-columns:1fr}.ticketBackText{padding:18px}}
+
+</style>
+</head>
+<body>
+<canvas id="spaceCanvas"></canvas><div id="nebula" class="n0"></div><div class="scan"></div><div id="warpLayer"></div><div id="novaLayer"></div>
+<audio id="bgm" loop preload="auto"></audio>
+
+<div class="app" id="app">
+<div class="wrap">
+  <div class="topbar">
+    <div><div class="brand">Sistema <span>Un tonto XD</span> <small style="font-size:11px;color:#82ffe7">FIX FINAL</small></div><div class="hud"><span>Estado: <b>negando cursilería</b></span><span>Nivel de credibilidad: <b>bajo</b></span><span>Administrador: <b id="adminHud">bajo investigación por romántico torpe</b></span></div></div>
+    <div class="hud"><span>Track: <b id="trackHud">ninguno</b></span><span>Personaje: <b id="modeHud">bloqueado</b></span><span>Progreso: <b id="progHud">0/15</b></span><span>Estrellas: <b id="starsHud">0/27</b></span></div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+
+  <section class="scene active fx-zoom" id="s0"><div class="glass"><div class="row"><div>
+    <p class="kicker">Augmented Reality Unit // Private Birthday Build</p>
+    <h1>Incluso si no es ahora, quién sabe qué puede pasar luego</h1>
+    <p>Bienvenida, Amara. Alias detectado: <b>Lyra</b>. Clasificación secundaria: <b>tonota</b>. Observación no solicitada: <b>muy bonita</b>. Intentando borrar observación… error. Qué sorpresa.</p>
+    <p>Inserta la contraseña para iniciar esta misión que, según el creador, “no es cursi”. El sistema aún se está riendo porque el administrador literalmente hizo una página, una app, tickets, lunas y todavía quiere declarar inocencia.</p>
+    <input id="password" class="input" placeholder="LYRA27">
+    <div class="dialog" id="passMsg">Pista: es tu alias + tu nivel desbloqueado. Si fallas, el gato con lentes se decepciona.</div>
+    <div class="actions"><button class="btn" onclick="checkPass(event)">Desbloquear universo</button><button class="btn ghost" onclick="document.getElementById('password').value='LYRA27';checkPass(event)">Tengo flojera, el sistema entiende</button></div>
+  </div><img class="poster float" src="assets/lyra_cosmic.jpg" alt="Lyra cosmic"></div></div></section>
+
+  <section class="scene fx-slide" id="s1"><div class="glass">
+    <p class="kicker">Soundtrack selection</p><h2>Elige la música de fondo.</h2>
+    <p>Autoplay real en navegadores modernos es como pedirle a Dean que hable de sentimientos: a veces se niega. Pero si tocas una pista, queda activada y empieza la misión. Igual de terco que el administrador, por cierto.</p>
+    <div class="grid">
+      <div class="mini track-card" onclick="selectTrack('moonlight',event,this)"><h3>Moonlight</h3><p>Modo Amara/Lyra. Bonito, lunar y con encanto.</p><span class="pill">favorite</span></div>
+      <div class="mini track-card" onclick="selectTrack('as_you_are',event,this)"><h3>As You Are</h3><p>La verdad, este es mi modo JAJAJ. Me gusta mucho. Lo fácil aburre.</p><span class="pill">mi modo</span></div>
+      <div class="mini track-card" onclick="selectTrack('reflections',event,this)"><h3>Reflections</h3><p>La velda JAJAJ, esta rola refleja nostalgia, melancolía y no sé… me hace pensar.</p><span class="pill">nostalgia</span></div>
+    </div>
+    <div class="dialog" id="audioMsg">Track actual: ninguno. El silencio también juzga, pero el administrador se juzga peor porque hizo todo esto y luego dijo ‘nah, no es cursi’.</div>
+    <div class="actions"><button id="audioNext" class="btn" disabled onclick="nextScene(event)">Entrar a selección de personaje</button></div>
+  </div></section>
+
+  <section class="scene fx-flip" id="s2"><div class="glass">
+    <p class="kicker">Character Selection // All routes are suspicious</p><h2>Elige tu personaje.</h2>
+    <p>Tranquila: todos los caminos llevan al mismo final. El libre albedrío aquí es decorativo, como cuando dices “no entiendo” y sí entendiste, boba.</p>
+    <div class="grid">
+      <div class="char-card" style="--img:url('assets/lyra_nature.jpg')" onclick="showCard('Lyra','Exploradora cósmica, catadora de reliquias exóticas, exploradora de asilos y descubridora de talentos. Especialidad: brillar y negar referencias.','assets/lyra_nature.jpg','Lyra // Cosmic Explorer',event)"><div class="imgWrap"><img src="assets/lyra_nature.jpg"></div><div class="cap"><h3>Lyra</h3><p>Exploradora cósmica, catadora de reliquias exóticas, exploradora de asilos y descubridora de talentos.</p></div></div>
+      <div class="char-card" style="--img:url('assets/moon_guardian.jpg')" onclick="showCard('Moonlight Guardian','Vocal aura, lunar damage, birthday buff. Muy normal todo. Vos eres demasiado bonita para fingir normalidad.','assets/moon_guardian.jpg','Moonlight Guardian',event)"><div class="imgWrap"><img src="assets/moon_guardian.jpg"></div><div class="cap"><h3>Moonlight Guardian</h3><p>Vocal aura, lunar damage, birthday buff. Muy normal todo.</p></div></div>
+      <div class="char-card" style="--img:url('assets/hunter.jpg')" onclick="showCard('Hunter Mode','Caza demonios, cursilería no declarada y excusas de Eduard. Se detectó bullying amistoso en rango alto.','assets/hunter.jpg','Hunter Mode',event)"><div class="imgWrap"><img src="assets/hunter.jpg"></div><div class="cap"><h3>Hunter Mode</h3><p>Caza demonios, cursilería no declarada y excusas de Eduard.</p></div></div>
+    </div>
+    <div class="dialog" id="cardMsg">Elige una carta. Sí, se verá en pantalla completa porque hay que admirar mejor, no seas apurada.</div>
+    <div class="actions"><button id="modeNext" class="btn" disabled onclick="nextScene(event)">Confirmar personaje</button></div>
+  </div></section>
+
+  <section class="scene fx-slide" id="s3"><div class="glass">
+    <p class="kicker">Dual Profile // Because one suspect was not enough</p><h2>Perfiles del sistema.</h2>
+    <div class="profileGrid">
+      <div class="mini profileCard">
+        <div class="avatarShell"><img class="avatar" src="assets/amara_profile.jpeg"></div>
+        <div><h3>Amara “Lyra”</h3><div class="stat"><span>Class</span><b>Cosmic Tonota</b></div><div class="stat"><span>Origin</span><b>Venezuela</b></div><div class="stat"><span>Level</span><b>27</b></div><div class="stat"><span>Passive skill</span><b>detectar cosas y hacerse la boba</b></div><div class="stat"><span>Debilidad</span><b>olvidarse de todo</b></div><div class="barstat"><i style="width:96%"></i></div><p>A veces la debilidad se usa para no dar explicaciones. El sistema no acusa, solo registra con odio.</p></div>
+      </div>
+      <div class="mini profileCard">
+        <div class="avatarShell"><img class="avatar" src="assets/kid_tongue.png"></div>
+        <div><h3>Eduard / Adrian</h3><div class="stat"><span>Class</span><b>Cachorrito XDDD</b></div><div class="stat"><span>Origin</span><b>Perú</b></div><div class="stat"><span>Defense</span><b>“no planeo cosas cursis”</b></div><div class="stat"><span>Risk</span><b>morir eligiendo fotos; nmms casi me muero neta aunque valió JAJAJAJ</b></div><div class="stat"><span>Skill issue</span><b>decir algo y que sea lo contrario xdd</b></div><div class="barstat"><i style="width:88%"></i></div><p>Nota del sistema: qué hermosa la de la izquierda JAJAJ. El de la derecha solo vino a negar que esto es cursi.</p></div>
+      </div>
+    </div>
+    <div class="actions"><button class="btn" onclick="nextScene(event)">Aceptar perfiles cuestionables</button></div>
+  </div></section>
+
+  <section class="scene fx-glitch" id="s4"><div class="glass">
+    <p class="kicker">Mission 01 // Cosmic cats</p><h2>Encuentra los gatos cósmicos.</h2>
+    <p>El Sistema Un tonto XD jura que esta vez sí funciona. Nadie le cree porque su historial técnico da pena, pero vamos a darle otra oportunidad porque es tu cumpleaños, tonota. Humillarme tan temprano sería demasiado eficiente para una página hecha por un tipo que dice “no planeo cosas cursis” mientras programa 27 niveles. Patético, pero aplicado.</p>
+    <div class="catGrid">
+      <button class="catCard" id="cat0" onclick="unlockCat(0,event)"><span class="check">✓</span><img src="assets/cat_punch_1.jpg"><b>Gato 1</b></button>
+      <button class="catCard" id="cat1" onclick="unlockCat(1,event)"><span class="check">✓</span><img src="assets/cat_punch_2.jpg"><b>Gato 2</b></button>
+      <button class="catCard" id="cat2" onclick="unlockCat(2,event)"><span class="check">✓</span><img src="assets/cat_close.jpg"><b>Gato 3</b></button>
+      <button class="catCard" id="cat3" onclick="unlockCat(3,event)"><span class="check">✓</span><img src="assets/cat_glasses.jpg"><b>Gato 4</b></button>
+      <button class="catCard" id="cat4" onclick="unlockCat(4,event)"><span class="check">✓</span><img src="assets/spongebob_dead.jpg"><b>Gato 5</b></button>
+    </div>
+    <div class="dialog" id="catMsg">Progreso real: <b id="catCount">0</b>/5 gatos encontrados. Esta vez si falla, llamamos a Dean directamente.</div>
+    <div class="actions"><button id="catNext" class="btn" disabled onclick="nextScene(event)">Continuar</button><button class="btn ghost" onclick="forceCats(event)">El sistema falló, continuar igual</button></div>
+  </div></section>
+
+  <section class="scene fx-zoom" id="s5"><div class="glass"><p class="kicker">Mission 02 // 27 star levels</p><h2>Desbloquea las 27 estrellas.</h2><p>Pediste 27 niveles, toma 27 micro-niveles. Si esto parece demasiado específico, no mires al administrador. Bueno sí míralo: organizó 27 niveles para fingir que no está enamoradísimo del detalle. Patético, pero eficiente.</p><div class="row"><div class="starMap" id="starMap"><svg id="starLines"></svg></div><div><div class="count27"><span id="starCount">0</span>/27</div><div class="dialog fragPanel" id="fragPanel"><b>Fragmento pendiente.</b><br>Toca una estrella. Si explota, era parte del plan. Si no, también.</div><details class="virus"><summary>Desbloquear virus JASDJASDJ</summary><p>Solo abre textos largos cuando quieras leer. El sistema aprendió que no todo debe parecer tesis.</p></details><div class="actions"><button id="starsNext" class="btn" disabled onclick="nextScene(event)">Abrir sala Polaris</button><button class="btn ghost" onclick="unlockAllStars(event)">Soy Amara y olvidé hacer esto</button></div></div></div></div></section>
+
+  <section class="scene fx-slide" id="s6"><div class="glass"><p class="kicker">Mission 03 // Polaris puzzle</p><h2>Polaris sigue en su sitio.</h2><p>Encuentra la estrella fija. Si te equivocas, no pasa nada. Eduard también se equivoca, por ejemplo creyendo que Ariana cantaría ciertas canciones.</p><div class="skybox"><button class="skyStar" style="left:18%;top:23%" onclick="wrongStar(this,event)"></button><button class="skyStar" style="left:34%;top:43%" onclick="wrongStar(this,event)"></button><button class="skyStar" style="left:55%;top:31%" onclick="polaris(this,event)"></button><button class="skyStar" style="left:72%;top:58%" onclick="wrongStar(this,event)"></button><button class="skyStar" style="left:43%;top:72%" onclick="wrongStar(this,event)"></button></div><div class="dialog" id="polarisMsg">Polaris no se mueve. Las personas con excusas, sí.</div><div class="actions"><button id="polarisNext" class="btn" disabled onclick="nextScene(event)">Continuar</button></div></div></section>
+
+  <section class="scene fx-zoom" id="s7"><div class="glass"><p class="kicker">Mission 04 // Moon phases</p><h2>No somos una luna completa.</h2><div class="row"><div class="moonPair"><img class="poster" src="assets/moon_together_1.png" alt="Resultado de lunas juntas"><img class="poster" src="assets/moon_together_2.png" alt="Luna conjunta"></div><div><p>El sistema analizó las lunas. Resultado: una parte está escondida; de hecho, la tuya. La mía se ve casi todo, por eso no tienes luz ves, y tal vez también sea culpa de alguien que convenientemente olvida dar explicaciones. Es broma. O no. Bueno sí, mardita.</p><div class="dialog">Conclusión científica inventada: aunque no se llene completa, la luna igual se ve bien y vos te ves re bien HAHAHAH. Qué fastidio cuando una metáfora no funciona, pero igual pega. El administrador quiso hacerlo profundo y terminó exponiéndose como tonto astronómico.</div><div class="actions"><button class="btn" onclick="nextScene(event)">Cerrar informe lunar</button></div></div></div></div></section>
+
+  <section class="scene fx-zoom" id="s8"><div class="glass"><p class="kicker">Mission 05 // Hubble microlens archive</p><h2>La estrella que brilló 10 veces más.</h2><div class="row"><div class="skybox" style="background:url('assets/m22_hubble.jpg') center/cover"><div class="lensStar" id="lensStar"></div></div><div><p>Sabías que entre otra fecha y la de tu cumple, o sea antes de Cristo, digo el 15 de junio de 1999, Hubble observó la región central de M22 y monitoreó 83 000 estrellas, donde se registraron eventos de aumentos repentinos de brillo antes de volver a la normalidad.</p><p>Uno de esos eventos hizo que una estrella apareciera aproximadamente <b>10 veces más brillante</b>. Digamos que fue el 15 y que fuiste vos por hermosa JSADJKSDAJ. A veces los hechos aburren.</p><div class="dialog">Tal vez la estrella más brillante era ella. Interpretación científica: cuestionable. Interpretación de cumpleaños: aprobada con violencia.</div><div class="actions"><button class="btn" onclick="triggerMicrolens(event)">Activar microlente</button><button class="btn ghost" onclick="nextScene(event)">Seguir, antes de ponernos profundos</button></div></div></div></div></section>
+
+  <section class="scene fx-slide" id="s9"><div class="glass"><p class="kicker">Mission 06 // Sunset archive</p><h2>Archivo de atardeceres.</h2><div class="row"><img class="poster" src="assets/amara_sunset.jpeg"><div><p>Registro detectado: a Amara le gusta mandar fotos del atardecer. Eduard responde normal, según él. El sistema revisó los datos y encontró sonrisas no declaradas.</p><div class="dialog">Atardecer recibido. Nivel de belleza: alto. Nivel de “Tonto”: ridículo.</div><div class="actions"><button class="btn" onclick="nextScene(event)">Archivar atardecer</button></div></div></div></div></section>
+
+  <section class="scene fx-flip" id="s10"><div class="glass"><p class="kicker">Mission 07 // Secret file</p><h2>Miumei file unlocked.</h2><div class="row"><div><p>Origen: el juego donde empezó este desastre administrativo. Contenido: una luna, dos personas y una cantidad peligrosa de contexto que todos fingimos no ver o eso dicen los loquitos del juego.</p><div class="dialog">Archivo clasificado: Miumei. Estado: desbloqueado. Comentario del sistema: qué bonito dibujo para gente que “solo está jugando” xddd el sistema flashea como los del juego.</div><div class="actions"><button class="btn" onclick="nextScene(event)">Fingir normalidad</button></div></div><img class="poster" src="assets/miumei_moon.jpg"></div></div></section>
+
+  <section class="scene fx-flip" id="s11"><div class="glass"><p class="kicker">Mission 08 // Eternal Sunshine ticket</p><h2>Birthday tour ticket.</h2><div class="ticketShell"><div class="ticket" id="ticket"><div class="ticketFace front"><div class="barcode"></div><div class="ticketMain"><h2>ARIANA GRANDE</h2><div class="tour">THE ETERNAL SUNSHINE BIRTHDAY TOUR</div><div class="ticketGrid"><div class="ticketCell"><small>Date</small><b>15 June</b></div><div class="ticketCell"><small>Time</small><b>Gate opens 18:00</b></div><div class="ticketCell"><small>Venue</small><b>Venezuela // Constellation Stage</b></div><div class="ticketCell"><small>Seat</small><b>Moonlight VIP // LYRA 27</b></div></div><div class="ticketMsg">Happy 27th Birthday Amara “Lyra”</div><div class="stamp">ACCESS GRANTED // NOT LEGALLY VALID // EMOTIONALLY SUSPICIOUS</div></div></div><div class="ticketFace back"><div class="ticketBackText"><h2>ETERNAL SUNSHINE</h2><p class="tour">Birthday Backstage Pass // Lyra Edition</p><div class="ticketBackGrid"><div><small>Date</small><b>15 June</b></div><div><small>Guest</small><b>Amara “Lyra”</b></div><div><small>Seat</small><b>Moonlight VIP</b></div></div><p>Lado B desbloqueado. El administrador intentó diseñar una entrada “simple” y terminó haciendo cosplay de diseñador emocional a las 2 AM. Qué vergüenza operativa, pero al menos esta vez se ve mejor.</p><span class="ticketBackStamp">ACCESS GRANTED // ADMINISTRADOR HUMILLADO</span></div></div></div></div><div class="actions"><button class="btn" onclick="flipTicket(event)">Hacer brillar la entrada, darse vuelta y que aparezca Ariana Grande</button><button class="btn ghost" onclick="nextScene(event)">Abrir álbum</button></div></div></section>
+
+  <section class="scene fx-slide" id="s12"><div class="glass"><p class="kicker">Mission 09 // Eternal Sunshine terminal</p><h2>Eternal Sunshine terminal.</h2><div class="row"><div><p>Álbum detectado. Si hay internet, o sea si no andas en Venezuela, puede abrirse el reproductor de Spotify. Si no carga, culpa del internet, no de mí. Esta vez.</p><iframe class="spotify" src="https://open.spotify.com/embed/album/6cbwstHlsAIIWurIIXXBPd?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div><div><img class="poster" src="assets/spotify_album.png"><div class="dialog">Simulación de concierto privada: si Amara no pudo ir, el universo improvisa. Y por universo queremos decir alguien que insiste en que no planea cosas cursis.</div><div class="actions"><button class="btn" onclick="nextScene(event)">Ir a Hunter Mode</button></div></div></div></div></section>
+
+  <section class="scene fx-glitch" id="s13"><div class="glass"><p class="kicker">Mission 10 // Supernatural audit</p><h2>Alerta: cursilería no declarada.</h2><p>Dean abrió un expediente. Sospechoso principal: Eduard / Adrian. Delito: hacer una web demasiado específica y decir “jaja no cuenta”.</p><p><b>¿Qué haría un cazador sobrenatural si ve a alguien preparando una página de cumpleaños medio romántica pero fingiendo que es broma?</b></p><button class="quizOpt" onclick="quiz(this,false,event)">A) Ignorarlo porque es normal hacer páginas con 27 estrellas.</button><button class="quizOpt" onclick="quiz(this,false,event)">B) Echarle sal al teclado y esperar que el HTML se arrepienta.</button><button class="quizOpt" onclick="quiz(this,false,event)">C) Subirlo al Impala y decirle: bro, ya fue.</button><button class="quizOpt" onclick="quiz(this,true,event)">D) Todas las anteriores. Nadie aquí está actuando normal.</button><div class="dialog" id="quizMsg">Esperando respuesta. El sistema ya sabe que la correcta es la más ridícula.</div><div class="actions"><button class="btn" id="quizNext" disabled onclick="nextScene(event)">Sobrevivir auditoría</button></div></div></section>
+
+  <section class="scene fx-slide" id="s14"><div class="glass"><p class="kicker">Mission 11 // Memory vault</p><h2>Base de datos innecesariamente específica.</h2><p>Toca cada expediente si quieres leerlo como persona civilizada. O no. El sistema tampoco está siendo civilizado y el administrador menos; ese sujeto convirtió el cumpleaños en auditoría emocional con PowerPoint galáctico.</p><div class="grid" id="memoryGrid"></div><div class="actions"><button class="btn" onclick="nextScene(event)">Abrir mensaje final</button></div></div></section>
+
+  <section class="scene fx-zoom" id="s15"><div class="glass"><p class="kicker">Final mission</p><h2>Feliz cumpleaños, bonita.</h2><div class="dialog typewriter" id="finalText"></div><div class="actions"><button class="btn" onclick="typeFinal(event)">Leer mensaje</button><button class="btn ghost" onclick="showSignature(event)">Mostrar firma sospechosa</button><button class="btn ghost" onclick="resetGame(event)">Volver a jugar</button><button class="btn ghost" onclick="toggleMusic()">Cambiar música</button></div><div class="dialog" id="signature" style="display:none"><b>De alguien que no planea cosas cursis.</b><br><br>Defensa oficial: “lo hice a último momento, no cuenta como tan cursi.”<br>Veredicto del sistema: mentira probable, defensa ridícula, dignidad extraviada y administrador en calidad de payaso certificado… pero aprobado. Feliz nivel 27, bonita.</div></div></section>
+</div>
+</div>
+
+<button class="btn musicFloat" onclick="toggleMusic()">Cambiar música</button>
+<div class="footer"><button class="btn ghost" id="prevBtn" onclick="prevScene(event)">Atrás</button><button class="btn ghost" id="nextBtn" onclick="nextScene(event)">Siguiente</button></div>
+
+<div class="modal" id="musicModal"><div class="modalCard"><p class="kicker">Cambiar soundtrack</p><h2>Cambiar música</h2><p>Puedes cambiar la canción porque hasta el drama necesita opciones. El tonto del administrador también debería cambiar de estrategia, pero míralo, aquí seguimos.</p><div class="grid"><button class="btn" onclick="selectTrack('moonlight',event)">Moonlight</button><button class="btn" onclick="selectTrack('as_you_are',event)">As You Are</button><button class="btn" onclick="selectTrack('reflections',event)">Reflections</button></div><div class="actions"><button class="btn ghost" onclick="toggleMusic()">Cerrar panel antes de ponerse intenso</button></div></div></div>
+
+<div class="modal" id="cardModal"><div class="modalCard"><p class="kicker">Carta legendaria desbloqueada</p><h2 id="legendTitle">Carta</h2><div class="legendImg" id="legendImg"><img id="legendPhoto" src=""></div><p id="legendDesc"></p><div class="actions"><button class="btn" onclick="equipCard(event)">Equipar carta</button><button class="btn ghost" onclick="closeCard()">Volver</button></div></div></div>
+<script>
+const AUDIO={moonlight:'assets/moonlight.mp3',as_you_are:'assets/as_you_are.mp3',reflections:'assets/reflections.mp3'};
+const AUDIO_NAME={moonlight:'Moonlight',as_you_are:'As You Are',reflections:'Reflections'};
+const STAR_FRAGMENTS=[
+["Nombre: Amara", "Nombre formal detectado. El sistema promete comportarse durante 3 segundos y respetar tus límites JAJAJ. Tal vez 2, porque la administración está en manos de un bocón sin autocontrol."],
+["Alias: Lyra", "Modo constelación activado. Ahora todo será dramático, exagerado y ligeramente ridículo. Como Eduard intentando verse casual en una página de 27 niveles."],
+["Clase: Tonota", "Clasificación aprobada por Eduard, solo porque estás bonita. El departamento de quejas está cerrado y el departamento de dignidad también."],
+["Error bonito", "La verdad es re tarde XDDD. Quise hacerlo mejor, más perfecto, más wow… y terminé improvisando con sueño, vergüenza y ego herido. Sistema Un tonto XD en su máximo esplendor."],
+["Origen: Venezuela", "Distancia detectada. Culpa de la geografía. Naguará, ¿sin luz o qué? Igual la señal emocional de Eduard llega aunque el cerebro no siempre acompañe."],
+["Señal: Perú", "Conexión remota inestable. Transmisión de sarcasmo: perfecta. Transmisión de dignidad: caída desde hace varias escenas."],
+["Son las 2 AM", "Y sí, no acabo mi tarea JAJAJ, pero ya estoy en la fase 8. Honestamente me sentí decepcionado porque quería que esto saliera perfecto. En vez de eso salió muy yo: medio intenso, medio idiota, pero con ganas reales."],
+["Eternal Sunshine", "Simulación de concierto iniciada porque la realidad no cooperó con vos ni conmigo. El presupuesto era cero; la terquedad de Eduard, infinita."],
+["Planificación", "Mis planes nunca salen como quiero. Me salen mejor las cosas cuando no las planeo… y luego niego que planeé. Brillante estrategia de un hombre sin defensa legal."],
+["Modo cazador", "Cursilería detectada. Se recomienda sal, sarcasmo, negación y esconderle el teclado al Sistema Un tonto XD."],
+["Promise", "Lo haré luego. ¿Cuándo? IDK. Tengo examen hoy, exposición y examen mañana. Qué complicada está la vida cuando además decides ser dramático gratis."],
+["Archivo atardecer", "Atardecer recibido. Eduard finge no sonreír. Fracaso absoluto. Mentira refutada por la evidencia y por su cara de tonto feliz."],
+["Polaris", "Antes la gente se guiaba por la estrella polar porque es la única que no se mueve. Ese día que te enojaste quería decir que era leal: estático, no moverme, quedarme con vos incluso si andas de renegona. Sí, el sistema se puso intenso. Qué vergüenza."],
+["Miumei", "Literal tuve que mejorar su dibujo porque yo no me iba a poner esa vaina tan simple JAJAJ. Encima terminé orgulloso. Qué lamentable historial."],
+["Cosas pasan cuando cosas suceden", "¿Frase científica? No. ¿Excusa útil? Totalmente. ¿Refleja la capacidad argumentativa de Eduard? Tristemente sí."],
+["Modo “no entiendo”", "Sí entendiste. Solo pediste la explicación deluxe, no nos hagamos. Eduard vuelve a explicarlo feliz y luego actúa como si no le gustara hacerlo. Patético lore confirmado."],
+["Stalker", "Tuve que stalkearte para hacer tu avatar JAJAJ, pero luego me dio vergüenza y elegí la foto que casi hace que me muera. Riesgo innecesario. Conducta ridícula."],
+["God is a woman", "Yo sé que me está esperando para cantarla. Vos espera, Amara. Archivo complementario: Eduard perdiendo apuestas musicales con una confianza criminal."],
+["Plan de boda.exe", "Tres años y boda. Porque el amor claramente respeta cronogramas. Eduard oyó eso y lo registró como si fuera un proyecto con entregables. Enfermo laboral."],
+["Roast de edad", "Nivel 27 desbloqueado. ¿Vieja? Sí. ¿Bonita? También. ¿Hermosa? Por supuesto. El sistema insulta con una mano y halaga con la otra porque coherencia no vino incluida."],
+["Buff de mayores", "Por siempre nacho por siempre. Eduard abrió la boca, se humilló solo y encima dejó evidencia escrita. Gran gestión del riesgo."],
+["Economía de stickers", "Pide stickers como si Eduard tuviera fábrica. No tiene. Igual cumple, porque al parecer hacer de payaso trabajador también es lenguaje del cariño."],
+["Detector de sueño", "Sabes cuando algo pasa. Es vigilancia premium. Igual creo que yo soy muy obvio contigo xdd. El sigilo del sistema dura menos que una promesa de no ponerse cursi."],
+["Te partió la torta", "O como dijiste? Archivo incompleto. El sistema quedó riéndose solo y sin contexto completo, como casi todo en su vida."],
+["Polvo de estrellas", "Venimos de las estrellas. Algunas personas vinieron con drama extra. Otras vinieron con cara bonita y dejaron a Eduard escribiendo tonterías astronómicas."],
+["Lectura", "Me pregunto si leíste en orden, aunque no hay orden en esta monda. Igual me cago de sueño. Gestión documental deficiente, entusiasmo exagerado."],
+["Ticket final", "Y ps nada, pásala bien hoy, sin mi pipipi. Qué cierre tan humilde para alguien que construyó todo esto y todavía quiere fingir que no cuenta como cursi."]
+];
+const CAT_MESSAGES=[
+  "Gato 1: exige stickers como si el administrador tuviera fábrica. No tiene. Igual promete, improvisa, se estresa y queda como proveedor informal del afecto.",
+  "Gato 2: golpea la pantalla porque alguien dijo que esto no era cursi. Ja. El administrador hizo 15 escenas, 27 estrellas y todavía quiere fingir que no da pena.",
+  "Gato 3: cámara demasiado cerca, igual que las indirectas de esta página y la dignidad del administrador cayéndose en tiempo real.",
+  "Gato 4: usa lentes porque vino a leer el expediente y confirmar que el Sistema Un tonto XD programa como si el caos fuera metodología oficial.",
+  "Gato 5: hasta Bob Esponja murió viendo cuánto se esforzó el administrador para luego actuar como si esto hubiera salido casual. Qué actuación tan mediocre."
+];
+const MEMORIES=[["Spotify Jam", "Dormir escuchando música y actuar como si eso fuera una actividad completamente normal. Ajá, claro. El administrador lo registró como evidencia sentimental y luego negó todo."], ["Sensor venezolano", "Amara detectando que el administrador tiene sueño o que algo pasa sin que él lo diga. Brujería administrativa. Cero sigilo, por cierto."], ["Modo “no entiendo”", "Ella entiende. Solo quiere que se lo digan otra vez. Técnica peligrosa, efectiva y devastadora para la estabilidad del administrador."], ["Fotos de IG", "El tonto caminando por la pista mientras elegía fotos. La supervivencia perdió prioridad por unos minutos y la dignidad también."], ["Plan de boda", "Enamorarse 3 años y casarse, como si el amor viniera con Excel y control de calidad. El administrador oyó eso y abrió una carpeta mental llamada ‘riesgos del proyecto’."], ["God is a woman", "El tonto juraba que Ariana la cantaría y vos sabías que no. Resultado: humillación musical documentada, archivada y auditada."], ["Atardeceres", "Cuando manda fotos del atardecer y el sistema detecta un aumento sospechoso de atención. El administrador sonríe como imbécil y luego intenta verse serio."], ["Vieja / mayores", "Administrador: ‘estás vieja’. También administrador: ‘me encantan las mayores’. Coherencia: desaparecida; vergüenza: insuficiente."], ["Stickers", "Amara pidiendo stickers como si existiera un sindicato de administradores diseñadores trabajando 24/7. Igual el payaso cumple."]];
+const FINAL_MESSAGE=`Feliz cumpleaños, Amara.
+Feliz nivel 27, Lyra.
+
+No soy alguien que planea cosas, y menos cosas cursis; o sí, pero luego lo niego como buen administrador sospechoso. Así que técnicamente esta página no debería existir. Pero cosas pasan cuando suceden, y aparentemente también pasan cuando alguien se queda sin tiempo y decide improvisar una experiencia completa como si eso fuera menos patético.
+
+Me alegra haberte conocido en ese juego, aunque hayas terminado pidiendo stickers, haciéndote la que no entiende, olvidándote de cosas de forma muy conveniente, sabiendo cuándo tengo sueño y mandando atardeceres como si no fueran a alterar el sistema. Ahora se le dice atardeceres a tus fotos XDD.
+
+También queda registrado que perdí la batalla de God is a woman, que casi muero eligiendo tus fotos para Instagram, y que tu plan de boda de tres años suena como proyecto universitario con cronograma, entregables y sustentación final. Y sí, por supuesto que te joderé con eso cada que lo recuerde, es que no mms.
+
+Lo de Lyra te lo explico si me lo recuerdas JAJAJ. Aún me jode que esto no sea perfecto, pero hey, al menos hice algo. Quería más, pero no me da el tiempo ahora; y si lo hacía antes y no te lo daba, probablemente ya no lo habría hecho. Soy alguien del momento y también un administrador ridículamente obvio.
+
+Que tus 27 se sientan como Moonlight, como una noche de Spotify Jam, como un gato haciendo algo absurdo, como una estrella que por un momento brilló diez veces más, como yo tomando Coca-Cola brrrr, y como Polaris: en su sitio, aunque tú finjas que no entiendes para que te lo diga otra vez.
+
+Feliz cumpleaños, tonota.
+Polaris sigue en su sitio.
+
+— De alguien que no planea cosas cursis.`;
+const ADMIN_ROASTS=["administrador bajo investigación por cursi negado","ingeniero del caos emocional certificado","dignidad del admin: no encontrada","nivel técnico: milagrosamente funcional","sarcasmo operativo, vergüenza mínima","humillación interna en curso","romántico torpe con acceso a HTML","estado del admin: fingiendo frialdad","payaso intergaláctico de soporte","QA reporta exceso de sentimientos","arquitecto de 27 niveles de negación","técnico del agujero negro afectivo","auditoría: demasiado obvio","sospechoso principal de esta cursilería","culpable de dedicar demasiado tiempo","veredicto: patético, pero tierno"];
+const MAX=15; let scene=0, mode='bloqueado', track='ninguno', stars=new Set(), cats=new Set(), starMapBuilt=false, pendingMode='', pendingTitle='', finalTyped=false, finalTimer=null;
+const $=id=>document.getElementById(id);
+const FX=['fx-zoom','fx-comet','fx-flip','fx-prism','fx-glitch','fx-hole','fx-slide','fx-prism','fx-comet','fx-slide','fx-flip','fx-hole','fx-comet','fx-glitch','fx-prism','fx-zoom'];
+
+function initGame(){
+  stars=new Set(); cats=new Set(); starMapBuilt=false; pendingMode=''; pendingTitle=''; finalTyped=false;
+  if(finalTimer){ clearInterval(finalTimer); finalTimer=null; }
+  const a=$('bgm'); try{ a.pause(); a.currentTime=0; a.removeAttribute('src'); a.load(); }catch(err){}
+  mode='bloqueado'; track='ninguno';
+  if($('password')) $('password').value='';
+  if($('passMsg')) $('passMsg').innerHTML='Pista: es tu alias + tu nivel desbloqueado. Si fallas, el gato con lentes se decepciona.';
+  document.querySelectorAll('.track-card,.char-card').forEach(x=>x.classList.remove('selected'));
+  if($('audioNext')) $('audioNext').disabled=true;
+  if($('audioMsg')) $('audioMsg').innerHTML='Track actual: ninguno. El silencio también juzga, pero el administrador se juzga peor porque hizo todo esto y luego dijo “nah, no es cursi”.';
+  if($('modeNext')) $('modeNext').disabled=true;
+  if($('cardMsg')) $('cardMsg').innerHTML='Selecciona una carta para equiparla. El administrador ya se está sobreexplicando solo.';
+  document.querySelectorAll('.catCard').forEach(c=>{c.classList.remove('found'); c.dataset.found='0';});
+  if($('catMsg')) $('catMsg').innerHTML='Progreso real: <b id="catCount">0</b>/5 gatos encontrados. Esta vez si falla, llamamos a Dean directamente. O despedimos al administrador por inútil.';
+  if($('catNext')) $('catNext').disabled=true;
+  if($('starMap')) $('starMap').innerHTML='<svg id="starLines"></svg>';
+  if($('starCount')) $('starCount').textContent='0';
+  if($('fragPanel')) $('fragPanel').innerHTML='<b>Fragmento pendiente.</b><br>Toca una estrella. Si explota, era parte del plan. Si no, también.';
+  if($('starsNext')) $('starsNext').disabled=true;
+  document.querySelectorAll('.starChoice').forEach(el=>{el.style.background=''; el.style.boxShadow='';});
+  if($('polarisMsg')) $('polarisMsg').innerHTML='Encuentra la correcta. Si eliges mal, el sistema se burla del administrador, no de ti.';
+  if($('polarisNext')) $('polarisNext').disabled=true;
+  if($('lensStar')) $('lensStar').classList.remove('active');
+  if($('ticket')) $('ticket').classList.remove('flipped');
+  document.querySelectorAll('.quizOpt').forEach(q=>{q.disabled=false; q.classList.remove('wrong','correct')});
+  if($('quizMsg')) $('quizMsg').innerHTML='Examen activo. Cuidado: el administrador estudió poco y programó mucho.';
+  if($('quizNext')) $('quizNext').disabled=true;
+  if($('memoryGrid')) $('memoryGrid').innerHTML='';
+  if($('finalText')) $('finalText').textContent='';
+  if($('signature')) $('signature').style.display='none';
+  document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'));
+}
+
+function warpScene(n){const layer=$('warpLayer'); if(!layer) return; const w=document.createElement('div'); const types=['portal','comet','portal','prism','glitch','hole','portal','moon','fire','comet','glitch','portal','prism','glitch','hole','portal']; w.className='warp '+(types[n]||'portal'); layer.appendChild(w); setTimeout(()=>w.remove(),1000);}
+initGame();
+function updateHud(){$('bar').style.width=(scene/MAX*100)+'%';$('progHud').textContent=scene+'/'+MAX;$('modeHud').textContent=mode;$('trackHud').textContent=track;$('starsHud').textContent=stars.size+'/27'; if($('adminHud')) $('adminHud').textContent=ADMIN_ROASTS[scene]||ADMIN_ROASTS[0]; $('prevBtn').style.visibility=scene===0?'hidden':'visible';$('nextBtn').style.visibility=scene>=MAX?'hidden':'visible';$('nebula').className='n'+scene;}
+function goScene(n,e){ if(n<0||n>MAX) return; document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show')); warpScene(n); boom(e); setTimeout(()=>{ document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active',...FX)); scene=n; const s=$('s'+scene); if(s) s.classList.add('active',FX[scene]||'fx-zoom'); updateHud(); if(scene===5) buildStarMap(); if(scene===14) buildMemories(); scrollTo({top:0,behavior:'smooth'}); },180); }
+function nextScene(e){goScene(scene+1,e)} function prevScene(e){goScene(scene-1,e)}
+function checkPass(e){let p=$('password').value.trim().toUpperCase();if(p==='LYRA27'){$('passMsg').innerHTML='<span class="ok">Acceso concedido.</span> El sistema ya empezó a juzgar al administrador por ser tan patético. Y eso que el sistema ES el administrador. Doble humillación, cero defensa.';setTimeout(()=>goScene(1,e),500)}else{$('passMsg').innerHTML='<span class="bad">Contraseña incorrecta.</span> Ni Dean salvaría este intento.';shake();}}
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')checkPass(e)});
+
+async function selectTrack(key,e,el){track=AUDIO_NAME[key];document.querySelectorAll('.track-card').forEach(x=>x.classList.remove('selected'));if(el)el.classList.add('selected');let a=$('bgm');a.src=AUDIO[key];a.volume=.52;try{await a.play(); if($('audioMsg')) $('audioMsg').innerHTML='<span class="ok">Track activado: '+track+'.</span> Ya hay banda sonora, ahora sí empieza lo chidooo.';}catch(err){if($('audioMsg')) $('audioMsg').innerHTML='<span class="bad">El navegador bloqueó el audio.</span> Toca otra vez, dramática la tecnología.';}if($('audioNext'))$('audioNext').disabled=false;updateHud();boom(e);}
+function toggleMusic(){$('musicModal').classList.toggle('show')}
+function showCard(title,desc,img,modeName,e){pendingMode=modeName;pendingTitle=title;$('legendTitle').textContent=title;$('legendDesc').textContent=desc;$('legendPhoto').src=img;$('legendImg').style.setProperty('--legendBg',`url('${img}')`);$('cardModal').classList.add('show');boom(e);}
+function closeCard(){$('cardModal').classList.remove('show')}
+function equipCard(e){mode=pendingMode||pendingTitle;$('modeNext').disabled=false;$('cardMsg').innerHTML='<span class="ok">Carta equipada:</span> '+pendingTitle+'. El sistema intenta fingir que no fue dramático. El administrador también. Ambos fracasan horrible.';closeCard();updateHud();confetti(e);}
+
+function unlockCat(i,e){
+  const card=$('cat'+i);
+  if(!card || card.dataset.found==='1'){boom(e); return;}
+  card.dataset.found='1';
+  card.classList.add('found');
+  cats.add(i);
+  const total=cats.size;
+  $('catMsg').innerHTML=CAT_MESSAGES[i]+'<br><b>Progreso real:</b> <span id="catCount">'+total+'</span>/5 gatos encontrados.';
+  if(total>=5){
+    $('catNext').disabled=false;
+    $('catMsg').innerHTML += '<br><span class="ok">Misión completa.</span> Los gatos aprueban a Lyra y el administrador queda oficialmente registrado como intenso funcional.';
+    confetti(e);
+  }
+  boom(e);
+}
+function forceCats(e){
+  document.querySelectorAll('.catCard').forEach((c,i)=>{c.dataset.found='1'; c.classList.add('found'); cats.add(i);});
+  $('catMsg').innerHTML='<span class="ok">El sistema admitió su fracaso.</span><br><b>Progreso real:</b> <span id="catCount">5</span>/5 gatos encontrados. Se activó el protocolo “el administrador sirve, pero le gusta sufrir”.';
+  $('catNext').disabled=false;
+  confetti(e);
+}
+function buildStarMap(){if(starMapBuilt)return;starMapBuilt=true;const map=$('starMap'),svg=$('starLines');const pos=[[10,16],[22,10],[36,18],[52,11],[68,20],[83,13],[91,28],[15,34],[28,29],[42,39],[56,31],[74,41],[88,48],[9,56],[24,51],[39,62],[51,55],[65,66],[80,61],[14,78],[30,73],[45,82],[59,76],[72,84],[86,77],[92,90],[50,92]];let lines='';for(let i=0;i<pos.length-1;i++)lines+=`<line x1="${pos[i][0]}%" y1="${pos[i][1]}%" x2="${pos[i+1][0]}%" y2="${pos[i+1][1]}%" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>`;svg.innerHTML=lines;pos.forEach((p,i)=>{const b=document.createElement('button');b.className='starBtn';b.style.left=`calc(${p[0]}% - 12px)`;b.style.top=`calc(${p[1]}% - 12px)`;b.onclick=e=>unlockStar(i,b,e);map.appendChild(b);})}
+function unlockStar(i,el,e){if(stars.has(i))return;stars.add(i);el.classList.add('done');$('starCount').textContent=stars.size;updateHud();let f=STAR_FRAGMENTS[i];$('fragPanel').innerHTML='<b>Level '+String(i+1).padStart(2,'0')+' // '+f[0]+'</b><br>'+f[1]+'<br><span class="tiny">Progreso: '+stars.size+'/27</span>';if(stars.size>=27){$('starsNext').disabled=false;$('fragPanel').innerHTML+='<br><span class="ok">Los 27 niveles fueron desbloqueados. El sistema no sabe si felicitarte o recomendarte descanso. Al administrador sí le recomendamos terapia por exceso de dedicación sospechosa.</span>';confetti(e);}boom(e);}
+function unlockAllStars(e){document.querySelectorAll('.starBtn').forEach((el,i)=>{stars.add(i);el.classList.add('done')});$('starCount').textContent=27;$('starsNext').disabled=false;updateHud();$('fragPanel').innerHTML='<b>Modo Amara activado:</b> se olvidó de completar manualmente y aun así ganó. Poder peligroso. El administrador trabajó de más para que tú trabajes de menos. Qué simp tan técnico.';confetti(e);}
+function wrongStar(el,e){el.classList.add('wrong');$('polarisMsg').innerHTML='<span class="bad">Esa no era.</span> Brillaba, sí, pero no todo lo que brilla entiende referencias.';shake();boom(e);}
+function polaris(el,e){el.style.background='var(--gold)';el.style.boxShadow='0 0 32px var(--gold),0 0 80px var(--gold)';$('polarisMsg').innerHTML='<span class="ok">Correcto.</span> Polaris sigue en su sitio. JAJAJA ¿te molesta cuando una frase bonita también tiene sentido? A mí me molesta haberla pensado tanto y seguir fingiendo que fue casual.';$('polarisNext').disabled=false;confetti(e);}
+function triggerMicrolens(e){$('lensStar').classList.remove('active');void $('lensStar').offsetWidth;$('lensStar').classList.add('active');boom(e);setTimeout(()=>confetti(e),1200);}
+function flipTicket(e){const t=$('ticket'); t.classList.toggle('flipped'); boom(e); confetti(e);}
+function quiz(el,ok,e){document.querySelectorAll('.quizOpt').forEach(q=>q.disabled=true);if(ok){el.classList.add('correct');$('quizMsg').innerHTML='<span class="ok">Correcto.</span> Auditoría superada. La cursilería fue contenida, pero el administrador quedó en observación por exceso de intensidad.';$('quizNext').disabled=false;confetti(e);}else{el.classList.add('wrong');$('quizMsg').innerHTML='<span class="bad">Incorrecto.</span> La respuesta es D. Nadie aquí está actuando normal, y el administrador mucho menos.';shake();setTimeout(()=>{document.querySelectorAll('.quizOpt').forEach(q=>{q.disabled=false;q.classList.remove('wrong')})},900)}}
+function buildMemories(){const grid=$('memoryGrid');if(grid.children.length)return;MEMORIES.forEach((m,i)=>{const d=document.createElement('div');d.className='mini memory';d.innerHTML='<b>'+m[0]+'</b><p>'+m[1]+'</p><span class="pill">archivo '+(i+1)+'</span>';grid.appendChild(d);})}
+function typeFinal(e){ if(finalTyped) return; finalTyped=true; let i=0; $('finalText').textContent=''; if(finalTimer) clearInterval(finalTimer); finalTimer=setInterval(()=>{ $('finalText').textContent += FINAL_MESSAGE[i] || ''; i++; if(i>=FINAL_MESSAGE.length){ clearInterval(finalTimer); finalTimer=null; confetti(e); } },14); }
+function showSignature(e){$('signature').style.display='block';confetti(e);}
+function resetGame(e){ boom(e); initGame(); setTimeout(()=>{ scene=0; updateHud(); document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active',...FX)); const first=$('s0'); if(first) first.classList.add('active',FX[0]||'fx-zoom'); scrollTo({top:0,behavior:'smooth'}); },220); }
+
+function shake(){document.body.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:260})}
+function boom(e){const x=e?.clientX||innerWidth/2,y=e?.clientY||innerHeight/2;const layer=$('novaLayer');const n=document.createElement('div');n.className='nova';n.style.left=(x-9)+'px';n.style.top=(y-9)+'px';layer.appendChild(n);for(let i=0;i<22;i++)spark(x,y);setTimeout(()=>n.remove(),900)}
+function spark(x,y){const layer=$('novaLayer');const s=document.createElement('div');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';s.style.color=Math.random()>.5?'var(--mint)':'var(--gold)';const a=Math.random()*Math.PI*2,d=50+Math.random()*190;s.style.setProperty('--tx',Math.cos(a)*d+'px');s.style.setProperty('--ty',Math.sin(a)*d+'px');layer.appendChild(s);setTimeout(()=>s.remove(),950)}
+function confetti(e){const x=e?.clientX||innerWidth/2,y=e?.clientY||innerHeight/2;for(let i=0;i<90;i++)spark(x,y)}
+
+const canvas=$('spaceCanvas'),ctx=canvas.getContext('2d');let W,H,parts=[];function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';parts=Array.from({length:Math.min(280,Math.floor(innerWidth*innerHeight/4200))},()=>({x:Math.random()*W,y:Math.random()*H,z:.2+Math.random()*1.4,r:.4+Math.random()*1.5,t:Math.random()*6.28}));} function draw(){ctx.clearRect(0,0,W,H);for(const p of parts){p.y+=p.z*.18*devicePixelRatio;p.t+=.035;if(p.y>H)p.y=0;let a=.34+Math.sin(p.t)*.32;ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,6.28);ctx.fill();}requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();updateHud();
+</script>
+</body>
+</html>
